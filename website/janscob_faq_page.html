@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Janscob Analytics Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1128; --navy-2:#101A3D; --navy-3:#16234C;
+    --orange:#F5A623; --orange-2:#E8792B;
+    --blue:#2E86D8; --blue-2:#14395E;
+    --cream:#F7F5EF; --ink:#12141C; --muted:#5B6070;
+    --line: rgba(255,255,255,0.10); --line-dark: rgba(10,17,40,0.10);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif; background:var(--cream); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.02em; line-height:1.15;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:840px; margin:0 auto; padding:0 24px;}
+
+  /* Nav */
+  .nav{position:sticky; top:0; z-index:50; background:rgba(10,17,40,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1120px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between;}
+  .nav-logo{display:flex; align-items:center; gap:10px; color:#fff; font-family:'Space Grotesk'; font-weight:700; font-size:17px;}
+  .nav-logo .mark{width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg, var(--orange), var(--blue)); display:flex; align-items:center; justify-content:center; color:var(--navy); font-weight:700; font-size:14px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:16px 30px; border-radius:999px; font-weight:600; font-size:15px; cursor:pointer; border:none; transition:transform .15s ease, box-shadow .15s ease; white-space:nowrap;}
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:linear-gradient(90deg, var(--orange) 0%, var(--orange-2) 100%); color:var(--navy); box-shadow:0 8px 24px rgba(232,121,43,0.35);}
+  .btn-primary:hover{box-shadow:0 10px 28px rgba(232,121,43,0.5);}
+  .nav .btn{padding:11px 22px; font-size:13.5px;}
+  .btn-block{width:100%;}
+
+  /* Header */
+  .head{background:radial-gradient(1000px 460px at 50% -10%, #16234C 0%, var(--navy) 60%); color:#fff; padding:64px 0 56px; text-align:center;}
+  .kicker{font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--orange); margin-bottom:14px; display:block;}
+  .head h1{font-size:38px; margin-bottom:14px;}
+  @media (max-width:520px){ .head h1{font-size:28px;} }
+  .head p{color:rgba(255,255,255,0.65); font-size:15.5px; max-width:480px; margin:0 auto;}
+
+  /* Search */
+  .search-wrap{max-width:520px; margin:28px auto 0;}
+  .search-box{
+    display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.2); border-radius:999px; padding:13px 20px;
+  }
+  .search-box input{
+    background:transparent; border:none; outline:none; color:#fff; font-family:'Inter'; font-size:14.5px; width:100%;
+  }
+  .search-box input::placeholder{color:rgba(255,255,255,0.4);}
+  .search-box .ico{color:rgba(255,255,255,0.5); font-size:15px;}
+
+  /* Categories nav */
+  .cat-nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; padding:28px 0 8px;}
+  .cat-pill{
+    font-family:'IBM Plex Mono'; font-size:12px; padding:8px 16px; border-radius:999px;
+    border:1px solid var(--line-dark); color:var(--muted); background:#fff; cursor:pointer;
+    transition:all .15s;
+  }
+  .cat-pill:hover, .cat-pill.active{border-color:var(--orange); color:var(--orange-2); background:rgba(245,166,35,0.08);}
+
+  /* FAQ body */
+  main{padding:20px 0 70px;}
+  .cat-section{margin-top:44px;}
+  .cat-title{
+    display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .cat-title .emoji{font-size:18px;}
+  .cat-title h2{font-size:19px;}
+
+  .faq-item{background:#fff; border:1px solid var(--line-dark); border-radius:12px; padding:6px 20px; margin-bottom:10px;}
+  .faq-item summary{
+    cursor:pointer; font-weight:600; font-size:15px; list-style:none;
+    display:flex; justify-content:space-between; align-items:center; gap:14px; padding:16px 0;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:'+'; font-size:20px; color:var(--orange-2); transition:transform .2s; flex-shrink:0;}
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{font-size:14px; color:var(--muted); padding-bottom:18px; max-width:640px;}
+  .faq-item.hidden{display:none;}
+
+  .no-results{text-align:center; color:var(--muted); font-size:14px; padding:40px 0; display:none;}
+  .no-results.show{display:block;}
+
+  /* Final CTA */
+  .final-cta{background:var(--navy); color:#fff; text-align:center; padding:70px 0;}
+  .final-cta h2{font-size:26px; margin-bottom:12px;}
+  .final-cta p{color:rgba(255,255,255,0.65); max-width:440px; margin:0 auto 26px;}
+
+  footer{background:#080D1F; color:rgba(255,255,255,0.45); padding:28px 0; font-size:12.5px; text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <a href="./janscob_landing_page_3.html" class="nav-logo"><span class="mark">JAI</span> Janscob Analytics Institute</a>
+    <a href="https://chat.whatsapp.com/FYXs5NnqbsgBEEZeZSP98o" class="btn btn-primary">Join free class</a>
+  </div>
+</div>
+
+<div class="head">
+  <div class="wrap">
+    <span class="kicker">Support</span>
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know before joining the free class — search below or browse by category.</p>
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="ico">🔍</span>
+        <input type="text" id="faqSearch" placeholder="Search a question…">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cat-nav">
+    <span class="cat-pill active" data-cat="all">All</span>
+    <span class="cat-pill" data-cat="general">General</span>
+    <span class="cat-pill" data-cat="class">The Free Class</span>
+    <span class="cat-pill" data-cat="kit">Starter Kit</span>
+    <span class="cat-pill" data-cat="requirements">Requirements</span>
+    <span class="cat-pill" data-cat="community">Community</span>
+    <span class="cat-pill" data-cat="after">After the Class</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="cat-section" data-section="general">
+    <div class="cat-title"><span class="emoji">👋</span><h2>General</h2></div>
+
+    <details class="faq-item"><summary>What is Janscob Analytics Institute?</summary><p>Janscob Analytics Institute (JAI) is a Nigeria-based data analytics training program. We teach Excel, SQL, Power BI, and career positioning, with a focus on real projects, not just theory — "Data. Insight. Impact."</p></details>
+
+    <details class="faq-item"><summary>Who is the free class for?</summary><p>Students, graduates, and working professionals in Nigeria who want a clear, practical path into a data career — whether you're starting from zero or already know the basics and want structure.</p></details>
+
+    <details class="faq-item"><summary>Do I need any experience to join?</summary><p>No. The class is built for complete beginners — no data, coding, or tech background required.</p></details>
+  </div>
+
+  <div class="cat-section" data-section="class">
+    <div class="cat-title"><span class="emoji">🎓</span><h2>The Free Class</h2></div>
+
+    <details class="faq-item"><summary>What will I learn in the free class?</summary><p>A live walkthrough of Excel, SQL, and Power BI — the three core tools every data analyst uses — plus a look at the full roadmap to becoming job-ready.</p></details>
+
+    <details class="faq-item"><summary>How long is the class?</summary><p>90 minutes, live.</p></details>
+
+    <details class="faq-item"><summary>When is the next free class?</summary><p>Wednesday, September 2. Exact time and the join link are shared once you're in the WhatsApp community.</p></details>
+
+    <details class="faq-item"><summary>Is it really free?</summary><p>Yes — completely. No payment, no card, no hidden fees to join the class or claim the Starter Kit.</p></details>
+
+    <details class="faq-item"><summary>What if I can't attend live?</summary><p>You'll get a replay link shared in the WhatsApp community, so you won't miss anything.</p></details>
+  </div>
+
+  <div class="cat-section" data-section="kit">
+    <div class="cat-title"><span class="emoji">🎁</span><h2>The Starter Kit</h2></div>
+
+    <details class="faq-item"><summary>What's included in the Data Analyst Starter Kit?</summary><p>An Excel beginner workbook, a SQL cheat sheet, a Power BI dashboard template, a data cleaning practice file, a LinkedIn profile template, and a CV template — a ₦25,000 value, free.</p></details>
+
+    <details class="faq-item"><summary>How do I get the Starter Kit?</summary><p>Join the WhatsApp community and it's sent to you directly — no separate download or sign-up needed.</p></details>
+
+    <details class="faq-item"><summary>Is there a catch?</summary><p>No. It's genuinely free — we share it because we want people to experience real value before deciding if they want to go further.</p></details>
+  </div>
+
+  <div class="cat-section" data-section="requirements">
+    <div class="cat-title"><span class="emoji">✅</span><h2>Requirements</h2></div>
+
+    <details class="faq-item"><summary>Do I need a laptop?</summary><p>No. There's a Phone Track — you can start with mobile apps and browser-based tools, and move to a laptop later when you're able to.</p></details>
+
+    <details class="faq-item"><summary>What if I only have a smartphone?</summary><p>You can still fully join the free class and use the Starter Kit — the Phone Track is built for exactly this.</p></details>
+
+    <details class="faq-item"><summary>Do I need to pay anything to join?</summary><p>No. Joining the free class and receiving the Starter Kit costs nothing.</p></details>
+
+    <details class="faq-item"><summary>Do I need prior knowledge of Excel or data tools?</summary><p>No — the class starts from the basics and is built for people with zero background.</p></details>
+  </div>
+
+  <div class="cat-section" data-section="community">
+    <div class="cat-title"><span class="emoji">💬</span><h2>Community</h2></div>
+
+    <details class="faq-item"><summary>What is the WhatsApp community?</summary><p>A group where you'll get the Starter Kit, class reminders, the replay link, and updates — plus a space to connect with others on the same path.</p></details>
+
+    <details class="faq-item"><summary>How do I join the WhatsApp community?</summary><p>Tap any "Join free class" button on the site, or send the word ANALYST to our WhatsApp number.</p></details>
+
+    <details class="faq-item"><summary>Will I get support after the class?</summary><p>Yes — the community stays active after the class for questions, updates, and ongoing tips.</p></details>
+  </div>
+
+  <div class="cat-section" data-section="after">
+    <div class="cat-title"><span class="emoji">🚀</span><h2>After the Class</h2></div>
+
+    <details class="faq-item"><summary>What happens after the free class?</summary><p>You'll walk away with the Starter Kit, the full roadmap, and clarity on your next steps — plus any further opportunities are shared live during the class.</p></details>
+
+    <details class="faq-item"><summary>How does the laptop prize work?</summary><p>One student is awarded a laptop based on attendance, assignments, and consistency — not a raffle. Details are shared in the free class.</p></details>
+
+    <details class="faq-item"><summary>Can I keep learning after the free class?</summary><p>Yes — what comes next is explained live during the class, based on where you want to take your data career.</p></details>
+  </div>
+
+  <p class="no-results" id="noResults">No questions match your search — try a different term, or ask us directly in the WhatsApp community.</p>
+
+</main>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Still have questions?</h2>
+    <p>The fastest way to get an answer is to join the free class and ask live.</p>
+    <a href="https://chat.whatsapp.com/FYXs5NnqbsgBEEZeZSP98o" class="btn btn-primary">Join free class →</a>
+  </div>
+</section>
+
+<footer>© Janscob Analytics Institute — Data. Insight. Impact.</footer>
+
+<script>
+  // Category filter
+  const pills = document.querySelectorAll('.cat-pill');
+  const sections = document.querySelectorAll('.cat-section');
+  pills.forEach(pill=>{
+    pill.addEventListener('click', ()=>{
+      pills.forEach(p=>p.classList.remove('active'));
+      pill.classList.add('active');
+      const cat = pill.dataset.cat;
+      sections.forEach(sec=>{
+        sec.style.display = (cat === 'all' || sec.dataset.section === cat) ? '' : 'none';
+      });
+      document.getElementById('faqSearch').value = '';
+      document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('hidden'));
+      document.getElementById('noResults').classList.remove('show');
+    });
+  });
+
+  // Search filter
+  const searchInput = document.getElementById('faqSearch');
+  searchInput.addEventListener('input', ()=>{
+    const q = searchInput.value.trim().toLowerCase();
+    let anyVisible = false;
+    pills.forEach(p=>p.classList.remove('active'));
+    document.querySelector('.cat-pill[data-cat="all"]').classList.add('active');
+    sections.forEach(sec=> sec.style.display = '');
+
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      const text = item.textContent.toLowerCase();
+      const match = q === '' || text.includes(q);
+      item.classList.toggle('hidden', !match);
+      if(match) anyVisible = true;
+    });
+
+    // hide empty category sections when searching
+    sections.forEach(sec=>{
+      const visibleItems = sec.querySelectorAll('.faq-item:not(.hidden)').length;
+      sec.style.display = (q !== '' && visibleItems === 0) ? 'none' : '';
+    });
+
+    document.getElementById('noResults').classList.toggle('show', q !== '' && !anyVisible);
+  });
+</script>
+
+</body>
+</html>
